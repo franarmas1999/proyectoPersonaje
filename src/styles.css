@@ -265,9 +265,6 @@ a:focus-visible {
   .message {
     max-width: 70%;
   }
-}
-
-@media (min-width: 768px) {
   .view {
     padding: 2.5rem 1.5rem;
   }
