@@ -20,5 +20,8 @@
   "bugs": {
     "url": "https://github.com/franarmas1999/proyectoPersonaje/issues"
   },
-  "homepage": "https://github.com/franarmas1999/proyectoPersonaje#readme"
+  "homepage": "https://github.com/franarmas1999/proyectoPersonaje#readme",
+  "dependencies": {
+    "@google/genai": "^3.12.0"
+  }
 }
