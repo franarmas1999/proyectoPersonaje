@@ -1,6 +1,8 @@
 //*IMPORTAMOS FUNCIONES QUE RENDERIZAN LAS VISTAS
 import { renderChat } from "./chat.js";
-import { renderHome, renderAbout, renderNotFound } from "./views.js";
+import { renderAbout } from "./views/about.js";
+import { renderHome } from "./views/home.js";
+import { renderNotFound } from "./views/notFound.js";
 
 //* TABLA DE RUTAS: pathname -> función que dibuja la vista
 const routes = {
