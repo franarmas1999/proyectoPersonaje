@@ -9,11 +9,12 @@ export function isValidText(text) {
 }
 
 // Mandar hisotrial de chat
+export const MAX_MESSAGES = 20;
+
 export function toApiMessages(history) {
-  const firstUserIndex = history.findIndex((m) => m.role === "user");
+  const recent = history.slice(-MAX_MESSAGES);
+  const firstUserIndex = recent.findIndex((m) => m.role === "user");
   if (firstUserIndex === -1) return [];
 
-  return history
-    .slice(firstUserIndex)
-    .map(({ role, text }) => ({ role, text }));
+  return recent.slice(firstUserIndex).map(({ role, text }) => ({ role, text }));
 }
