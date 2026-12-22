@@ -1,22 +1,11 @@
-import { createMessage, isValidText } from "./utils.js";
+import { sendMessages } from "./api.js";
+import { createMessage, isValidText, toApiMessages } from "./utils.js";
 
 // ---------- Estado (a nivel de módulo: sobrevive al cambiar de vista) ----------
 const history = [
   createMessage("model", "Habla, mortal. ¿Qué deseas del Señor Tenebroso?"),
 ];
 let isWaiting = false;
-
-// Respuestas falsas, solo para probar la interfaz (después las reemplaza Gemini)
-const FAKE_REPLIES = [
-  "Insolente... pero me intrigas. Continúa.",
-  "¿Crees que puedes interrogarme? Qué audacia.",
-  "Interesante. Pocos se atreven a hablarme así.",
-];
-
-function getFakeReply() {
-  const index = Math.floor(Math.random() * FAKE_REPLIES.length);
-  return FAKE_REPLIES[index];
-}
 
 // ---------- Vista ----------
 export function renderChat() {
@@ -102,14 +91,37 @@ function handleSubmit(event) {
   requestReply();
 }
 
-function requestReply() {
+async function requestReply() {
   setWaiting(true);
 
-  // Simula la demora de la IA
-  setTimeout(() => {
-    const reply = createMessage("model", getFakeReply());
-    history.push(reply); // se guarda siempre, aunque el usuario esté en otra vista
-    setWaiting(false); // saca el "escribiendo..." antes de agregar la respuesta
+  try {
+    const replyText = await sendMessages(toApiMessages(history));
+    const reply = createMessage("model", replyText);
+    history.push(reply);
+    setWaiting(false);
     appendMessage(reply);
-  }, 1500);
+  } catch (error) {
+    setWaiting(false);
+    showError(getErrorText(error));
+  }
+}
+
+function getErrorText(error) {
+  if (error.status === 429)
+    return "Demasiadas invocaciones, mortal. Aguarda unos instantes.";
+  if (error.status) return "Una fuerza oscura interfiere. Intenta de nuevo.";
+  return "No se pudo completar la invocación. Revisa tu conexión e intenta de nuevo.";
+}
+
+function showError(text) {
+  const container = document.querySelector("#messages");
+  if (!container) return;
+
+  const div = document.createElement("div");
+  div.className = "message message--error";
+  div.setAttribute("role", "alert");
+  div.textContent = text;
+
+  container.appendChild(div);
+  scrollToBottom();
 }
