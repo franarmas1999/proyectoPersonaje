@@ -7,3 +7,13 @@ export function createMessage(role, text) {
 export function isValidText(text) {
   return typeof text === "string" && text.trim() !== "";
 }
+
+// Mandar hisotrial de chat
+export function toApiMessages(history) {
+  const firstUserIndex = history.findIndex((m) => m.role === "user");
+  if (firstUserIndex === -1) return [];
+
+  return history
+    .slice(firstUserIndex)
+    .map(({ role, text }) => ({ role, text }));
+}
