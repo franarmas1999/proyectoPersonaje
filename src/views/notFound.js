@@ -3,11 +3,16 @@
 export function renderNotFound() {
   const app = document.querySelector("#app");
   app.innerHTML = `
-    <section class="view">
-      <h1>404</h1>
-      <p>Esta ruta no existe: <code>${window.location.pathname}</code></p>
+    <section class="view view--center">
+      <span class="error-code">404</span>
+      <div class="divider" aria-hidden="true"><span></span></div>
+      <p>Esta ruta no existe: <code id="missing-path"></code></p>
       <p>Ni siquiera el Señor Tenebroso puede encontrarla.</p>
       <a href="/home" class="btn">Volver al inicio</a>
     </section>
   `;
+
+  // textContent: la ruta se muestra como texto, nunca se interpreta como HTML
+  document.querySelector("#missing-path").textContent =
+    window.location.pathname;
 }

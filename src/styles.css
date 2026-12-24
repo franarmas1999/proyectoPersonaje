@@ -1,17 +1,42 @@
+/* =========================================================
+   Lord Voldemort · Tema gótico Slytherin
+   Mobile-first · breakpoints: 768px (tablet) y 1024px (desktop)
+   ========================================================= */
+
 /* ---------- Variables ---------- */
 :root {
-  --bg: #0a0d0b;
-  --panel: #111812;
-  --panel-2: #1a251c;
-  --border: #243327;
-  --green: #1f8a4c;
-  --green-bright: #3ddc84;
-  --silver: #c9d1cc;
-  --muted: #7f8c84;
+  --bg: #040705;
+  --panel: rgba(9, 16, 12, 0.88);
+  --panel-2: #101c14;
+  --border: #1d3224;
+  --border-strong: #2c4a37;
+
+  --emerald: #137a43;
+  --emerald-deep: #0e5f34;
+  --emerald-bright: #3ddc84;
+  --glow: rgba(61, 220, 132, 0.28);
+
+  --silver: #d9dfdb;
+  --silver-dim: #a3b1a9;
+  --muted: #8d9d94;
+
   --radius: 14px;
+
+  --font-title: "Cinzel", "Trajan Pro", Georgia, serif;
+  --font-body: "EB Garamond", Georgia, "Times New Roman", serif;
+
+  /* Degradado "metal plateado" para títulos */
+  --metal: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #c9d1cc 38%,
+    #808c85 52%,
+    #dfe5e1 72%,
+    #b3bdb7 100%
+  );
 }
 
-/* ---------- Base (mobile-first) ---------- */
+/* ---------- Reset mínimo ---------- */
 *,
 *::before,
 *::after {
@@ -20,26 +45,83 @@
 
 body {
   margin: 0;
-  height: 100dvh; /* alto fijo: el scroll queda dentro del chat */
+  height: 100dvh; /* alto fijo: el scroll queda dentro de #app / chat */
   display: flex;
   flex-direction: column;
   background: var(--bg);
   color: var(--silver);
-  font-family:
-    system-ui,
-    -apple-system,
-    "Segoe UI",
-    sans-serif;
-  line-height: 1.5;
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  scrollbar-color: var(--border-strong) transparent;
 }
 
+/* ---------- Atmósfera: niebla verde + viñeta ---------- */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -20%;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      40% 35% at 20% 25%,
+      rgba(31, 157, 90, 0.3),
+      transparent 70%
+    ),
+    radial-gradient(
+      45% 40% at 80% 20%,
+      rgba(20, 120, 70, 0.24),
+      transparent 70%
+    ),
+    radial-gradient(
+      50% 45% at 55% 85%,
+      rgba(31, 157, 90, 0.22),
+      transparent 70%
+    ),
+    radial-gradient(
+      30% 30% at 92% 80%,
+      rgba(61, 220, 132, 0.1),
+      transparent 70%
+    );
+  animation: fog 38s ease-in-out infinite alternate;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    120% 90% at 50% 40%,
+    transparent 45%,
+    rgba(0, 0, 0, 0.75) 100%
+  );
+}
+
+@keyframes fog {
+  from {
+    transform: translate3d(-3%, -2%, 0) scale(1);
+  }
+  to {
+    transform: translate3d(3%, 3%, 0) scale(1.08);
+  }
+}
+
+/* ---------- Enlaces y accesibilidad ---------- */
 a {
-  color: var(--green-bright);
+  color: var(--emerald-bright);
   text-decoration: none;
 }
-a:hover,
-a:focus-visible {
+a:hover {
   text-decoration: underline;
+}
+a:focus-visible {
+  outline: 2px solid var(--emerald-bright);
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 
 .visually-hidden {
@@ -53,33 +135,105 @@ a:focus-visible {
 
 /* ---------- Header / nav ---------- */
 .site-header {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.75rem 1rem;
-  background: var(--panel);
-  border-bottom: 1px solid var(--border);
+  gap: 0.4rem;
+  padding: 0.7rem 1rem;
+  background: linear-gradient(
+    180deg,
+    rgba(5, 10, 7, 0.96),
+    rgba(8, 16, 11, 0.82)
+  );
+  backdrop-filter: blur(6px);
+}
+
+/* Línea de luz esmeralda bajo el header */
+.site-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--emerald-bright),
+    transparent
+  );
+  opacity: 0.6;
+  box-shadow: 0 0 12px var(--glow);
 }
 
 .brand {
-  font-family: "Cinzel", serif;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-title);
   font-weight: 700;
-  font-size: 1.25rem;
-  color: var(--green-bright);
-  letter-spacing: 0.05em;
+  font-size: 1.15rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--silver);
+}
+.brand:hover {
+  text-decoration: none;
+}
+.brand__icon {
+  width: 34px;
+  height: 34px;
+  object-fit: cover; /* la foto se recorta en círculo sin deformarse */
+  border-radius: 50%;
+  border: 1px solid #9aa7a0;
+  box-shadow: 0 0 10px var(--glow);
+}
+
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .brand__text,
+  .view h1,
+  .error-code {
+    background: var(--metal);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
 }
 
 .site-nav {
   display: flex;
-  gap: 1.25rem;
+  gap: 1.5rem;
 }
 .site-nav a {
+  position: relative;
+  padding: 0.3rem 0;
+  font-family: var(--font-title);
+  font-size: 0.85rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
   color: var(--silver);
-  padding: 0.25rem 0;
 }
-.site-nav a:hover {
-  color: var(--green-bright);
+.site-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--emerald-bright);
+  box-shadow: 0 0 8px var(--glow);
+  transform: scaleX(0);
+  transition: transform 0.25s ease;
+}
+.site-nav a:hover,
+.site-nav a:focus-visible {
+  color: var(--emerald-bright);
+  text-decoration: none;
+}
+.site-nav a:hover::after,
+.site-nav a:focus-visible::after {
+  transform: scaleX(1);
 }
 
 /* ---------- Main ---------- */
@@ -102,8 +256,13 @@ a:focus-visible {
   max-width: 860px;
   margin-inline: auto;
   background: var(--panel);
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.6),
+    0 0 40px rgba(31, 157, 90, 0.14),
+    inset 0 0 60px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(4px);
   overflow: hidden;
 }
 
@@ -112,46 +271,79 @@ a:focus-visible {
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 0.6rem;
+  gap: 0.75rem;
   padding: 1rem;
 }
 
 .message {
-  max-width: 85%;
-  padding: 0.6rem 0.9rem;
+  max-width: min(85%, 34rem);
+  padding: 0.65rem 1rem;
+  line-height: 1.45;
   border-radius: var(--radius);
   overflow-wrap: anywhere;
+  animation: rise 0.35s ease-out both;
 }
 
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mensajes del usuario */
 .message--user {
   align-self: flex-end;
-  background: var(--green);
   color: #fff;
+  background: linear-gradient(135deg, #13804a, var(--emerald-deep));
+  border: 1px solid rgba(61, 220, 132, 0.35);
   border-bottom-right-radius: 4px;
+  box-shadow: 0 2px 14px rgba(31, 157, 90, 0.22);
 }
 
+/* Mensajes del personaje (con avatar hecho con CSS) */
 .message--character {
+  position: relative;
   align-self: flex-start;
-  background: var(--panel-2);
-  border: 1px solid var(--border);
+  margin-left: 2.9rem;
+  max-width: min(calc(100% - 2.9rem), 38rem);
+  color: var(--silver);
+  background: linear-gradient(180deg, #111e16, #0b140f);
+  border: 1px solid var(--border-strong);
+  border-left: 2px solid var(--emerald-bright);
   border-bottom-left-radius: 4px;
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.5);
 }
 
+.message--character::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -2.9rem;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  border: 1px solid #9aa7a0;
+  /* Si falta la foto, se ve el emblema de serpiente como respaldo */
+  background:
+    url("/assets/voldemort.jpg") center / cover no-repeat,
+    url("/assets/emblem.svg") center / 100% no-repeat,
+    #06100a;
+  box-shadow: 0 0 14px var(--glow);
+}
+
+/* Estado "escribiendo..." */
 .message--typing {
-  color: var(--muted);
   font-style: italic;
+  color: var(--silver-dim);
 }
-
-.message--error {
-  align-self: center;
-  background: transparent;
-  border: 1px solid #8a1f1f;
-  color: #e06c6c;
-  font-size: 0.9rem;
-}
-
 .typing-dots span {
-  animation: blink 1.2s infinite;
+  display: inline-block;
+  animation: blink 1.2s infinite both;
 }
 .typing-dots span:nth-child(2) {
   animation-delay: 0.2s;
@@ -159,7 +351,6 @@ a:focus-visible {
 .typing-dots span:nth-child(3) {
   animation-delay: 0.4s;
 }
-
 @keyframes blink {
   0%,
   80%,
@@ -171,58 +362,104 @@ a:focus-visible {
   }
 }
 
+/* Errores */
+.message--error {
+  align-self: center;
+  max-width: 90%;
+  text-align: center;
+  font-size: 1rem;
+  color: #ff9d94;
+  background: rgba(120, 20, 20, 0.2);
+  border: 1px solid #8a2b2b;
+}
+
 /* ---------- Formulario del chat ---------- */
 .chat-form {
   display: flex;
-  gap: 0.5rem;
-  padding: 0.75rem;
-  background: var(--panel);
-  border-top: 1px solid var(--border);
+  gap: 0.6rem;
+  padding: 0.8rem;
+  background: rgba(5, 10, 7, 0.85);
+  border-top: 1px solid var(--border-strong);
 }
 
 .chat-form input {
   flex: 1;
   min-width: 0; /* evita que el input desborde en pantallas chicas */
-  padding: 0.7rem 0.9rem;
+  padding: 0.7rem 1rem;
+  font-family: var(--font-body);
   font-size: 1rem; /* 16px: evita el zoom automático en iOS */
   color: var(--silver);
-  background: var(--bg);
-  border: 1px solid var(--border);
+  background: #030604;
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius);
 }
-
+.chat-form input::placeholder {
+  color: var(--muted);
+}
 .chat-form input:focus-visible {
-  outline: 2px solid var(--green-bright);
-  outline-offset: 1px;
+  outline: none;
+  border-color: var(--emerald-bright);
+  box-shadow:
+    0 0 0 3px rgba(61, 220, 132, 0.18),
+    0 0 18px var(--glow);
 }
 
-.chat-form button {
-  padding: 0.7rem 1.1rem;
-  font-size: 1rem;
-  font-weight: 600;
+/* Botones (formulario y enlaces .btn comparten estilo) */
+.chat-form button,
+.btn {
+  display: inline-block;
+  padding: 0.7rem 1.3rem;
+  font-family: var(--font-title);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   color: #fff;
-  background: var(--green);
-  border: none;
+  background: linear-gradient(180deg, #13804a, var(--emerald-deep));
+  border: 1px solid rgba(61, 220, 132, 0.5);
   border-radius: var(--radius);
   cursor: pointer;
+  transition:
+    box-shadow 0.2s ease,
+    background 0.2s ease,
+    transform 0.1s ease;
+}
+/* Botón del chat más compacto en celular, para dejarle lugar al input */
+.chat-form button {
+  padding-inline: 1rem;
+  letter-spacing: 0.1em;
 }
 
-.chat-form button:hover {
-  background: var(--green-bright);
-  color: #04110a;
+.chat-form button:hover:not(:disabled),
+.btn:hover {
+  color: #031009;
+  text-decoration: none;
+  background: var(--emerald-bright);
+  box-shadow: 0 0 22px var(--glow);
+}
+.chat-form button:active:not(:disabled),
+.btn:active {
+  transform: translateY(1px);
 }
 .chat-form button:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
+.chat-form button:focus-visible {
+  outline: 2px solid var(--emerald-bright);
+  outline-offset: 2px;
+}
 
 /* ---------- Footer ---------- */
 .site-footer {
-  padding: 0.5rem 1rem;
+  padding: 0.55rem 1rem;
   text-align: center;
-  font-size: 0.8rem;
+  font-family: var(--font-title);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--muted);
-  background: var(--panel);
+  background: rgba(5, 10, 7, 0.9);
   border-top: 1px solid var(--border);
 }
 .site-footer p {
@@ -232,55 +469,188 @@ a:focus-visible {
 /* ---------- Vistas (Home / About / 404) ---------- */
 .view {
   width: 100%;
-  max-width: 720px;
-  margin-inline: auto;
-  padding: 1.5rem 1rem;
+  max-width: 760px;
+  margin: auto; /* centra vertical y horizontalmente si sobra espacio */
+  padding: 1.5rem 1rem 2rem;
 }
 
 .view h1 {
-  font-family: "Cinzel", serif;
-  font-size: 2rem;
-  color: var(--green-bright);
-  margin: 0 0 0.5rem;
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: clamp(2rem, 8vw, 3rem);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.15;
+  color: var(--silver);
+  filter: drop-shadow(0 0 14px rgba(61, 220, 132, 0.3));
 }
 
 .view h2 {
-  font-family: "Cinzel", serif;
-  font-size: 1.25rem;
-  color: var(--silver);
-  margin: 1.5rem 0 0.25rem;
+  margin: 0 0 0.4rem;
+  font-family: var(--font-title);
+  font-size: 1.1rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--emerald-bright);
 }
 
 .view__lead {
-  font-size: 1.15rem;
+  font-size: 1.3rem;
   font-style: italic;
-  color: var(--muted);
+  color: var(--silver-dim);
 }
 
 .view__note {
-  font-size: 0.85rem;
+  font-size: 0.95rem;
   color: var(--muted);
 }
 
 .view code {
-  padding: 0.1rem 0.4rem;
+  padding: 0.1rem 0.45rem;
+  font-size: 0.95em;
+  color: var(--emerald-bright);
   background: var(--panel-2);
+  border: 1px solid var(--border);
   border-radius: 6px;
 }
 
-.btn {
-  display: inline-block;
-  margin-top: 1rem;
-  padding: 0.7rem 1.3rem;
-  font-weight: 600;
-  color: #fff;
-  background: var(--green);
-  border-radius: var(--radius);
+/* Divisor ornamental: línea + rombo */
+.divider {
+  position: relative;
+  width: min(280px, 70%);
+  height: 1px;
+  margin: 1rem auto;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--silver-dim),
+    transparent
+  );
 }
-.btn:hover {
-  background: var(--green-bright);
-  color: #04110a;
-  text-decoration: none;
+.divider span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  background: var(--emerald-bright);
+  box-shadow: 0 0 10px var(--glow);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+.divider--left {
+  margin-inline: 0;
+  background: linear-gradient(90deg, var(--silver-dim), transparent);
+}
+.divider--left span {
+  left: 0;
+}
+
+/* Home */
+.view--hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.view--hero p {
+  max-width: 36rem;
+}
+.hero__avatar {
+  width: 120px;
+  height: 120px;
+  margin-bottom: 1rem;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid #b6c0ba;
+  box-shadow:
+    0 0 0 5px rgba(61, 220, 132, 0.12),
+    0 0 36px var(--glow);
+  animation: float 6s ease-in-out infinite;
+}
+@keyframes float {
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.traits {
+  display: grid;
+  gap: 0.8rem;
+  width: 100%;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.traits li {
+  padding: 1rem;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.35);
+}
+.traits strong {
+  display: block;
+  margin-bottom: 0.2rem;
+  font-family: var(--font-title);
+  font-size: 0.9rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--emerald-bright);
+}
+.traits span {
+  font-size: 1rem;
+  color: var(--silver-dim);
+}
+
+/* About */
+.card {
+  margin-top: 1rem;
+  padding: 1.1rem 1.25rem;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.35);
+}
+.card p {
+  margin: 0;
+}
+.card ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.card li {
+  position: relative;
+  margin: 0.4rem 0;
+  padding-left: 1.5rem;
+}
+.card li::before {
+  content: "";
+  position: absolute;
+  top: 0.62em;
+  left: 0.2rem;
+  width: 7px;
+  height: 7px;
+  background: var(--emerald-bright);
+  box-shadow: 0 0 8px var(--glow);
+  transform: rotate(45deg);
+}
+.view .btn {
+  margin-top: 1.5rem;
+}
+
+/* 404 */
+.view--center {
+  text-align: center;
+}
+.error-code {
+  display: block;
+  font-family: var(--font-title);
+  font-size: clamp(4rem, 22vw, 8rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--silver);
+  filter: drop-shadow(0 0 20px rgba(61, 220, 132, 0.35));
 }
 
 /* ---------- Tablet (≥ 768px) ---------- */
@@ -291,19 +661,41 @@ a:focus-visible {
     padding: 0.9rem 2rem;
   }
   .brand {
-    font-size: 1.5rem;
+    font-size: 1.35rem;
+  }
+  .brand__icon {
+    width: 40px;
+    height: 40px;
   }
   #app {
     padding: 1.25rem;
   }
-  .message {
-    max-width: 70%;
+  .site-footer {
+    font-size: 0.75rem;
+    letter-spacing: 0.16em;
+  }
+  .chat-form input {
+    font-size: 1.05rem;
+  }
+  .chat-form button {
+    padding-inline: 1.3rem;
+    letter-spacing: 0.14em;
   }
   .view {
     padding: 2.5rem 1.5rem;
   }
-  .view h1 {
-    font-size: 2.75rem;
+  .hero__avatar {
+    width: 150px;
+    height: 150px;
+  }
+  .traits {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .message--user {
+    max-width: min(70%, 34rem);
+  }
+  .message--character {
+    max-width: min(70%, 38rem);
   }
 }
 
@@ -316,11 +708,20 @@ a:focus-visible {
     padding: 2rem;
   }
   .messages {
+    gap: 0.9rem;
     padding: 1.5rem;
-    gap: 0.8rem;
   }
-  .message {
-    max-width: 60%;
-    font-size: 1.05rem;
+  .chat-form {
+    padding: 1rem 1.5rem;
+  }
+}
+
+/* ---------- Respetar "reducir movimiento" ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }

@@ -3,18 +3,33 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#040705" />
     <title>Chat con Lord Voldemort</title>
+    <link rel="icon" href="/assets/emblem.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
     <header class="site-header">
-      <a href="/home" class="brand">🐍 Lord Voldemort</a>
+      <a href="/home" class="brand">
+        <img
+          class="brand__icon"
+          src="/assets/voldemort.jpg"
+          alt=""
+          width="34"
+          height="34"
+          onerror="
+            this.onerror = null;
+            this.src = '/assets/emblem.svg';
+          "
+        />
+        <span class="brand__text">Lord Voldemort</span>
+      </a>
       <nav class="site-nav">
         <a href="/home">Home</a>
         <a href="/chat">Chat</a>
@@ -22,7 +37,6 @@
       </nav>
     </header>
 
-    <!-- Acá se van a renderizar las vistas -->
     <main id="app"></main>
 
     <footer class="site-footer">
