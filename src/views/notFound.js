@@ -1,3 +1,5 @@
+//*FUNCION QUE RENDERIZA LA VISTA NOT FOUND PARA RUTAS QUE NO EXISTEN
+
 export function renderNotFound() {
   const app = document.querySelector("#app");
   app.innerHTML = `

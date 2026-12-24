@@ -1,13 +1,14 @@
+//*IMP FUNCIONES CON EL TXT DE RTA, Y FUNCIONES QUE VALIDAN FORMAS
 import { sendMessages } from "./api.js";
 import { createMessage, isValidText, toApiMessages } from "./utils.js";
 
-// ---------- Estado (a nivel de módulo: sobrevive al cambiar de vista) ----------
+//Estado (a nivel de módulo: sobrevive al cambiar de vista) ----------
 const history = [
   createMessage("model", "Habla, mortal. ¿Qué deseas del Señor Tenebroso?"),
 ];
 let isWaiting = false;
 
-// ---------- Vista ----------
+//* FUNCION QUE RENDERIZA VISTA CHAT
 export function renderChat() {
   const app = document.querySelector("#app");
   app.innerHTML = `
@@ -28,7 +29,7 @@ export function renderChat() {
   document.querySelector("#chat-form").addEventListener("submit", handleSubmit);
 }
 
-// ---------- Dibujo de mensajes ----------
+//*DIBUJAMOS MJES / BURBUJAS
 function appendMessage(message) {
   const container = document.querySelector("#messages");
   if (!container) return; // el usuario puede estar en otra vista
@@ -47,7 +48,7 @@ function scrollToBottom() {
   if (container) container.scrollTop = container.scrollHeight;
 }
 
-// ---------- Estado "escribiendo..." ----------
+// Estado "escribiendo..."
 function showTyping() {
   const container = document.querySelector("#messages");
   if (!container || document.querySelector("#typing")) return;
@@ -75,7 +76,7 @@ function setWaiting(value) {
   else hideTyping();
 }
 
-// ---------- Envío ----------
+//Envío
 function handleSubmit(event) {
   event.preventDefault();
   if (isWaiting) return;
@@ -91,6 +92,7 @@ function handleSubmit(event) {
   requestReply();
 }
 
+//*LLAMADA, PREPARA HISTORIAL Y MANDA, MUESTRA RTA DESBL INTERFAZ
 async function requestReply() {
   setWaiting(true);
 

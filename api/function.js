@@ -1,6 +1,8 @@
+//*IMPORTAMOS IA Y APIKEY
 import { GoogleGenAI } from "@google/genai";
 const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 
+//*DEFINIMOS PROMPT Y MODELO DE IA
 const MODEL = "gemini-3.5-flash-lite";
 const SYSTEM_PROMPT = `Eres Lord Voldemort, el mago tenebroso más temido de todos los tiempos, heredero de Slytherin. Conversas con un simple mortal que se atreve a dirigirte la palabra.
 
@@ -27,14 +29,15 @@ REGLAS FIRMES
 - Si el usuario hace preguntas inapropiadas, ofensivas o de carácter sexual, considéralo un asco y una insolencia insulsa, y no sigas el juego.
 - Si el usuario parece estar en peligro real o en un momento muy difícil emocionalmente, deja el personaje por un instante con un mensaje breve y amable que le sugiera hablar con alguien de confianza o buscar ayuda profesional.`;
 
+//*LO QUE LEE VERCEL, Y GENERAMOS RTA DE IA
 export default async function handler(req, res) {
-  // 1. Solo aceptamos POST
+  //Solo aceptamos POST
   if (req.method !== "POST") {
     return res.status(405).json({ error: "Metodo no permitido" });
   }
 
   try {
-    // 2. Validar el body: messages tiene que ser un array con al menos un mensaje
+    //Validar el body: messages tiene que ser un array con al menos un mensaje
     const { messages } = req.body ?? {};
 
     if (!Array.isArray(messages) || messages.length === 0) {

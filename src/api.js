@@ -1,3 +1,5 @@
+//*RECIBE HISTORIAL Y LO MANDA A FUNCION VERCEL, DEVUELVE RTA
+
 export async function sendMessages(messages) {
   const response = await fetch("/api/function", {
     method: "POST",

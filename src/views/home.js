@@ -1,3 +1,5 @@
+//*FUNCION QUE RENDERIZA LA VISTA HOME
+
 export function renderHome() {
   const app = document.querySelector("#app");
   app.innerHTML = `
